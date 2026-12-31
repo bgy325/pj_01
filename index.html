@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>学习待办清单</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app" aria-labelledby="page-title">
+      <header class="page-header">
+        <p class="eyebrow">本地学习工具</p>
+        <h1 id="page-title">学习待办清单</h1>
+        <p class="page-description">
+          记下要学习的内容，完成后标记，再继续下一项。任务只保存在当前浏览器中。
+        </p>
+      </header>
+
+      <noscript>
+        <p class="message message--error">
+          此页面需要启用 JavaScript 才能添加和管理任务。
+        </p>
+      </noscript>
+
+      <section class="panel" aria-labelledby="add-title">
+        <h2 id="add-title">添加任务</h2>
+        <form id="task-form" novalidate>
+          <div class="field">
+            <label for="task-input">任务内容</label>
+            <input
+              id="task-input"
+              name="task"
+              type="text"
+              maxlength="200"
+              autocomplete="off"
+              placeholder="例如：复习数组方法"
+              aria-describedby="task-help task-error"
+            >
+            <p id="task-help" class="field-help">输入一项具体任务，最多 200 个字符。</p>
+            <p id="task-error" class="message message--error" role="alert" hidden></p>
+          </div>
+          <button class="button button--primary" type="submit">添加任务</button>
+        </form>
+      </section>
+
+      <section class="task-board" aria-labelledby="list-title">
+        <div class="task-board__header">
+          <h2 id="list-title">我的任务</h2>
+          <p id="task-summary" class="task-summary">暂无任务</p>
+        </div>
+
+        <p id="storage-warning" class="message message--warning" role="alert" hidden></p>
+
+        <ul id="task-list" class="task-list" aria-labelledby="list-title" hidden></ul>
+
+        <div id="empty-state" class="empty-state">
+          <h3>还没有任务</h3>
+          <p>在上方输入任务内容，然后按 Enter 或点击“添加任务”。</p>
+        </div>
+
+        <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+      </section>
+    </main>
+  </body>
+</html>
